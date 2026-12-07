@@ -1,0 +1,47 @@
+/* Gold ERP — مظهر الداشبورد الداكن + القائمة الجانبية. يتحمل بعد كل ملفات CSS */
+html[data-theme="dark"]{
+  --bg:#0d0e10;--surface:#17181b;--surface-2:#1e1f23;--surface-3:#26282d;--surface-elevated:#1e1f23;
+  --border:#2e3035;--border-strong:#44474e;--border-subtle:#232529;
+  --text:#f2f2f2;--text-2:#d2d4d8;--text-3:#b0b3b9;--muted:#9a9da3;--muted-2:#74777e;
+  --primary:#e6a817;--primary-2:#f0bd45;--primary-3:#c48d0c;--primary-fg:#171100;
+}
+html[data-theme="dark"] body{background:#0d0e10 radial-gradient(#34363b 1px,transparent 1.5px) 0 0/28px 28px;color:var(--text)}
+html[data-theme="dark"] .topbar{background:#17181b;border-bottom:1px solid #d8d8d8;box-shadow:none}
+html[data-theme="dark"] .brand-txt strong{color:var(--primary)}
+html[data-theme="dark"] :is(.card,.kpi,.stat-card,.panel,.chart-card){background:var(--surface);border:1px solid var(--border);border-radius:10px;box-shadow:none}
+
+/* القائمة الجانبية: نفس #tabs-bar فتفضل الصلاحيات والتنقل زي ما هي */
+#tabs-bar{position:fixed!important;top:0!important;bottom:0!important;inset-inline-start:0!important;inset-inline-end:auto!important;
+  width:min(290px,84vw)!important;height:auto!important;max-height:none!important;margin:0!important;z-index:1001!important;
+  display:flex!important;flex-direction:column!important;flex-wrap:nowrap!important;align-items:stretch!important;justify-content:flex-start!important;gap:6px!important;
+  padding:calc(16px + env(safe-area-inset-top)) 12px calc(16px + env(safe-area-inset-bottom))!important;
+  overflow-x:hidden!important;overflow-y:auto!important;background:var(--surface)!important;border:0!important;border-inline-end:1px solid var(--border)!important;
+  transform:translateX(-105%);visibility:hidden;transition:transform .25s ease,visibility .25s}
+[dir="rtl"] #tabs-bar{transform:translateX(105%)}
+html.drawer-open #tabs-bar{transform:none;visibility:visible}
+#tabs-bar .tab{flex:0 0 auto!important;flex-direction:row!important;justify-content:flex-start!important;gap:12px!important;width:100%!important;
+  min-height:46px;padding:10px 14px!important;font-size:14px!important;text-align:start;white-space:normal!important;border:1px solid var(--border)!important;border-radius:10px!important}
+#tabs-bar .tab.active{background:var(--primary)!important;color:var(--primary-fg)!important;border-color:var(--primary)!important}
+#drawer-backdrop{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:1000;opacity:0;pointer-events:none;transition:opacity .25s}
+html.drawer-open #drawer-backdrop{opacity:1;pointer-events:auto}
+html.drawer-open body{overflow:hidden}
+#menu-btn{flex:0 0 auto}
+#menu-btn svg{width:22px;height:22px}
+
+/* منع تداخل العناصر على الموبايل */
+@media (max-width:767px){
+  html,body{max-width:100%;overflow-x:hidden}
+  .topbar{gap:6px!important;padding-inline:8px!important;flex-wrap:nowrap!important}
+  .topbar .brand{min-width:0;flex:1 1 auto}
+  .topbar .brand-txt{min-width:0}
+  .topbar .brand-txt strong{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .topbar .brand-txt span,.topbar .brand-logo,.topbar #net-text{display:none}
+  #page,#page *{min-width:0}
+  #page{padding-inline:10px!important}
+  #page :is([class*="grid"],[class*="kpis"]){grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr))!important}
+  #page :is([class*="head"],[class*="toolbar"],[class*="actions"],[class*="filters"]):not(thead){flex-wrap:wrap}
+  #page :is(input,select,textarea){max-width:100%;font-size:16px}
+  #page :is(canvas,img){max-width:100%}
+  #page :is(.table-wrap,.table-scroll):not(.m-cards-wrap){overflow-x:auto}
+}
+@media (prefers-reduced-motion:reduce){#tabs-bar,#drawer-backdrop{transition:none}}
