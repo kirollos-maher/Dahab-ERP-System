@@ -1272,7 +1272,7 @@
     updateBootProgress('تحميل المظهر…', 18);
 
     try {
-      const theme = localStorage.getItem(GMS.LS_KEYS.THEME) || 'light';
+      const theme = localStorage.getItem(GMS.LS_KEYS.THEME) || 'dark';
       document.documentElement.setAttribute('data-theme', theme);
     } catch (_) {}
 
