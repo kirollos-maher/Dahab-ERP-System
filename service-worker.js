@@ -23,7 +23,7 @@
      - الكاش القديم يُحذَف تلقائياً في activate
      - يُشعر المستخدم بوجود تحديث جديد
    ───────────────────────────────────────────────────────────────────── */
-const SW_VERSION = 'v1.0.17';       // 🔒 FIX: عزل الأنشطة + إصلاح زرار X في النوافذ
+const SW_VERSION = 'v1.0.18';       // 🔒 FIX: عزل الأنشطة + إصلاح زرار X في النوافذ
 const BUILD_DATE = '2026-10-04';
 
 const CACHE_STATIC = `gold-erp-static-${SW_VERSION}`;
@@ -41,6 +41,16 @@ const PRECACHE_URLS = [
   './',
   './index.html',
   './style.css',
+  './mobile.css',
+  './login-wizard.css',
+  './theme.css',
+  './bcrypt.min.js',
+  './js/00a-tenant-auth.js',
+  './js/00c-rls-wrapper.js',
+  './js/31-base-karat.js',
+  './js/32-base-karat-ui.js',
+  './js/33-mobile-fit.js',
+  './js/34-drawer.js',
 
   './js/01-config.js',
   './js/02-utils.js',
